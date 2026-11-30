@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+from http.client import HTTPSConnection
 import json
 import smtplib
 import ssl
@@ -11,7 +12,6 @@ from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 from flask import current_app
 
@@ -108,14 +108,20 @@ def _brevo_request(config, path, payload=None):
     headers = {"api-key": config["BREVO_API_KEY"], "accept": "application/json"}
     if payload is not None:
         headers["content-type"] = "application/json"
-    request = Request(
-        f"https://api.brevo.com/v3/{path}",
-        data=json.dumps(payload).encode("utf-8") if payload is not None else None,
-        headers=headers,
-        method="POST" if payload is not None else "GET",
-    )
-    with urlopen(request, timeout=10) as response:
+    connection = HTTPSConnection("api.brevo.com", timeout=10, context=ssl.create_default_context())
+    try:
+        connection.request(
+            "POST" if payload is not None else "GET",
+            f"/v3/{path}",
+            body=json.dumps(payload).encode("utf-8") if payload is not None else None,
+            headers=headers,
+        )
+        response = connection.getresponse()
+        if response.status >= 400:
+            raise HTTPError("https://api.brevo.com/", response.status, "Brevo request failed", response.headers, None)
         return response.status
+    finally:
+        connection.close()
 
 
 def check_brevo_email_access(config):
