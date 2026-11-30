@@ -30,3 +30,5 @@ class Config:
     SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD")
     SMTP_FROM = os.environ.get("SMTP_FROM") or SMTP_USERNAME
     SMTP_USE_SSL = os.environ.get("SMTP_USE_SSL", "false").lower() == "true"
+    BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "").strip()
+    BREVO_SENDER_EMAIL = os.environ.get("BREVO_SENDER_EMAIL", "").strip()

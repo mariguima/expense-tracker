@@ -1,11 +1,13 @@
 import unittest
+import json
 import smtplib
 from datetime import datetime, timedelta, timezone
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 from app import create_app, db
 from app.models.password_reset import PasswordResetToken
-from app.utils.password_reset import hash_token, send_reset_email, missing_email_settings
+from app.utils.password_reset import hash_token, send_reset_email, send_password_changed_email, missing_email_settings
 
 
 class PasswordResetFlowTest(unittest.TestCase):
@@ -25,6 +27,8 @@ class PasswordResetFlowTest(unittest.TestCase):
             "SMTP_PASSWORD": "test-app-password",
             "SMTP_USE_SSL": False,
             "SMTP_PORT": 587,
+            "BREVO_API_KEY": "",
+            "BREVO_SENDER_EMAIL": "",
             "FRONTEND_URL": "http://localhost:5173",
         })
         self.context = self.app.app_context()
@@ -138,6 +142,69 @@ class PasswordResetFlowTest(unittest.TestCase):
             message = connection.send_message.call_args.args[0]
             self.assertEqual(message["From"], "sender@gmail.com")
             self.assertIsNotNone(connection.starttls.call_args.kwargs["context"])
+
+    def test_brevo_sends_reset_link_and_password_change_notice_over_https(self):
+        self.app.config.update(BREVO_API_KEY="test-private-key", BREVO_SENDER_EMAIL="verified@example.com")
+        with patch("app.utils.password_reset.urlopen") as request_api, patch("app.utils.password_reset.smtplib.SMTP") as smtp:
+            send_reset_email("test@example.com", "sample-token")
+            request = request_api.call_args.args[0]
+            payload = json.loads(request.data)
+            self.assertEqual(request.full_url, "https://api.brevo.com/v3/smtp/email")
+            self.assertEqual(request.get_header("Api-key"), "test-private-key")
+            self.assertEqual(payload["sender"]["email"], "verified@example.com")
+            self.assertEqual(payload["to"], [{"email": "test@example.com"}])
+            self.assertIn("/reset-password?token=sample-token", payload["textContent"])
+            self.assertIn("Reset password</a>", payload["htmlContent"])
+            send_password_changed_email("test@example.com")
+            changed = json.loads(request_api.call_args.args[0].data)
+            self.assertIn("password was changed", changed["textContent"])
+            smtp.assert_not_called()
+
+    def test_incomplete_brevo_configuration_does_not_fall_back_to_smtp(self):
+        self.app.config.update(BREVO_API_KEY="test-private-key", BREVO_SENDER_EMAIL="")
+        self.assertEqual(missing_email_settings(self.app.config), ["BREVO_SENDER_EMAIL"])
+        response = self.client.post("/password-reset/request", json={"email": "test@example.com"})
+        self.assertEqual(response.status_code, 503)
+        self.send_reset.assert_not_called()
+
+    def test_brevo_email_check_verifies_key_without_sending(self):
+        self.app.config.update(BREVO_API_KEY="test-private-key", BREVO_SENDER_EMAIL="verified@example.com")
+        with patch("app.utils.password_reset.urlopen") as request_api:
+            result = self.app.test_cli_runner().invoke(args=["check-email"])
+            self.assertEqual(result.exit_code, 0, result.output)
+            self.assertEqual(request_api.call_args.args[0].full_url, "https://api.brevo.com/v3/smtp/templates?limit=1")
+            self.assertEqual(request_api.call_args.args[0].get_method(), "GET")
+            self.assertNotIn("test-private-key", result.output)
+
+        with patch("app.utils.password_reset.urlopen", side_effect=HTTPError("https://api.brevo.com/v3/smtp/templates?limit=1", 401, "secret-response", {}, None)):
+            result = self.app.test_cli_runner().invoke(args=["check-email"])
+            self.assertEqual(result.exit_code, 1)
+            self.assertIn("HTTP 401", result.output)
+            self.assertNotIn("secret-response", result.output)
+
+        with patch("app.utils.password_reset.urlopen", side_effect=HTTPError("https://api.brevo.com/v3/smtp/templates?limit=1", 403, "private-response", {}, None)):
+            result = self.app.test_cli_runner().invoke(args=["check-email"])
+            self.assertEqual(result.exit_code, 1)
+            self.assertIn("Transactional email: All", result.output)
+            self.assertIn("IP is allowed", result.output)
+            self.assertNotIn("private-response", result.output)
+
+    def test_brevo_test_send_reports_acceptance_or_sender_error(self):
+        self.app.config.update(BREVO_API_KEY="test-private-key", BREVO_SENDER_EMAIL="verified@example.com")
+        with patch("app.utils.password_reset.urlopen") as request_api:
+            result = self.app.test_cli_runner().invoke(args=["check-email", "--send-test"])
+            self.assertEqual(result.exit_code, 0, result.output)
+            request = request_api.call_args.args[0]
+            self.assertEqual(request.full_url, "https://api.brevo.com/v3/smtp/email")
+            payload = json.loads(request.data)
+            self.assertEqual(payload["to"], [{"email": "verified@example.com"}])
+            self.assertNotIn("reset-password", payload["textContent"])
+
+        with patch("app.utils.password_reset.urlopen", side_effect=HTTPError("https://api.brevo.com/v3/smtp/email", 400, "private-response", {}, None)):
+            result = self.app.test_cli_runner().invoke(args=["check-email", "--send-test"])
+            self.assertEqual(result.exit_code, 1)
+            self.assertIn("BREVO_SENDER_EMAIL", result.output)
+            self.assertNotIn("private-response", result.output)
 
     def test_missing_gmail_credentials_do_not_claim_a_link_was_sent(self):
         self.app.config.update(SMTP_HOST="smtp.gmail.com", SMTP_PASSWORD="")

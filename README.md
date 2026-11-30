@@ -1,35 +1,96 @@
-# expense-tracker
+# Expense Tracker
 
-## Run locally
+A React frontend, Flask API, and PostgreSQL database for tracking expenses. Docker Compose runs **only PostgreSQL** locally; Flask and React run on your computer in separate terminals.
 
-Docker Compose starts PostgreSQL. The Flask API and Vite frontend also need to be running for signup, login, and expense requests to work.
+## Prerequisites
 
-For a new checkout, copy `.env.example` to `.env` and `backend/.env.example` to `backend/.env`, then set matching database credentials and random secrets. Keep existing `.env` files when updating. From the project root, start the database:
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Docker Compose, running
+- [Python](https://www.python.org/downloads/) 3.12 or newer
+- [Node.js](https://nodejs.org/) 22 or newer, including npm
+
+Run the following commands from the project root in PowerShell unless a step says otherwise. Check installations with `docker compose version`, `python --version`, and `node --version`.
+
+## 1. Configure the local environment
+
+Create local environment files from the committed examples:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item backend/.env.example backend/.env
+```
+
+Edit both files. In the root `.env`, set `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB`. In `backend/.env`, set `DATABASE_URL` using **the same values** and set a long, random `SECRET_KEY`. For example, if you keep the example database name and user and choose `my-local-password`, use:
+
+```dotenv
+# .env
+POSTGRES_USER=expense_user
+POSTGRES_PASSWORD=my-local-password
+POSTGRES_DB=expense_tracker_db
+```
+
+```dotenv
+# backend/.env
+APP_ENV=development
+DATABASE_URL=postgresql://expense_user:my-local-password@127.0.0.1:5432/expense_tracker_db
+SECRET_KEY=replace-with-a-long-random-secret
+FRONTEND_URL=http://localhost:5173
+```
+
+If your password contains URL punctuation such as `@`, `:`, `/`, or `#`, URL-encode it in `DATABASE_URL`. Keep both `.env` files private; Git ignores them. Generate a secret with:
+
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Copy the output into `SECRET_KEY` in `backend/.env`. Keep the other example settings unless you need to change them.
+
+## 2. Start PostgreSQL in Docker
+
+From the project root:
 
 ```powershell
 docker compose up -d db
+docker compose ps
 ```
 
-In one terminal, start Flask:
+The database listens on `127.0.0.1:5432` and persists data in the Compose volume `pgdata`. Wait until `docker compose ps` shows the database as healthy before running migrations. If port 5432 is already in use, stop the other PostgreSQL server or change the Compose port mapping and the port in `DATABASE_URL` together.
+
+## 3. Install and start Flask
+
+In a **new terminal** at the project root:
 
 ```powershell
 cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m flask --app run db upgrade
 python run.py
 ```
 
-The migration creates one financial settings record per user and fills in defaults for existing accounts. Signup saves currency, monthly budget, monthly savings goal, and emergency fund target to that record. Account settings can update them later.
+The migration creates the database tables. Leave this terminal open. The API runs at `http://127.0.0.1:5000`; `http://127.0.0.1:5000/health` should return `{"status":"ok"}`. If PowerShell prevents virtual-environment activation, run `.\.venv\Scripts\python.exe` in place of `python` for the install, migration, and run commands.
 
-### Password reset with Gmail
+On macOS or Linux, activate the environment with `source .venv/bin/activate` instead.
 
-Gmail sends password-reset emails; users still sign in with the expense tracker's email and password. No Google sign-in integration or API key is needed.
+## 4. Install and start React
 
-1. In the Google account that will send emails, enable Google's 2-Step Verification and create an [app password](https://myaccount.google.com/apppasswords). [Google's instructions](https://support.google.com/accounts/answer/185833) explain eligibility and account restrictions.
-2. In the ignored `backend/.env`, set:
+In **another terminal** at the project root:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [http://localhost:5173/signup](http://localhost:5173/signup). Vite forwards frontend `/api` requests to Flask on `127.0.0.1:5000`, so keep both terminals and Docker running. If signup or login shows a gateway error, check that Flask is still running and that `/health` responds.
+
+## Password-reset email (optional locally)
+
+Signup and login do not require email configuration. To send password-reset links through Gmail, enable 2-Step Verification on the **sending** Google account and create a [Google app password](https://myaccount.google.com/apppasswords). This is for sending mail; users still sign in to Expense Tracker with their email and password.
+
+In the ignored `backend/.env`, set:
 
 ```dotenv
-FRONTEND_URL=http://localhost:5173
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USERNAME=your-address@gmail.com
@@ -37,35 +98,44 @@ SMTP_PASSWORD=your-google-app-password
 SMTP_USE_SSL=false
 ```
 
-`SMTP_FROM` defaults to `SMTP_USERNAME`. Use the Google app password rather than your normal Gmail password; copied grouping spaces are handled automatically. The expense tracker itself does not require two-factor authentication.
-
-3. From `backend`, verify the mail connection without sending anything:
+`SMTP_FROM` defaults to `SMTP_USERNAME`. Restart Flask after changing the file. From the `backend` directory, verify the connection without sending mail:
 
 ```powershell
 python -B -m flask --app run check-email
 ```
 
-4. Restart the backend to load the updated environment. Open **Forgot your password?**, enter an existing account's email and check that inbox/spam folder. Follow the email's **Reset password** link, confirm the account email and a new password, then sign in with it.
+Reset links expire after 30 minutes and work once. The current mail queue runs inside the Flask process, so production delivery retries need a durable queue. Render Free blocks outbound SMTP ports 25, 465, and 587; this Gmail setup is intended for local development or hosting that permits SMTP.
 
-Links expire after 30 minutes and work once. A successful reset invalidates all other reset links and sessions, clears browser cookies, and sends a password-change notification. Passwords require at least 15 characters and at most 72 UTF-8 bytes. Reset requests have per-email/IP limits and give the same response for known and unknown accounts. Missing email configuration or a full sending queue returns an error instead of claiming success. Sender authentication/delivery failures are logged without passwords or reset links.
+### Brevo email API for Render Free
 
-Local links must be opened on the computer running the app. In production, set `FRONTEND_URL` to the site's actual HTTPS origin. The current mail queue is in-process; use a durable queue for production delivery retries across server restarts.
+Register and verify a sender in Brevo, then create an API key. Set these values in the ignored `backend/.env` locally, or in the Render web service's private environment settings when deployed:
 
-The dashboard calls `GET /savings/summary?end=YYYY-MM-DD` for the emergency fund. It adds each month's unspent budget from the first recorded expense through the selected date, including credit installments. A month that exceeds its budget adds no savings. The current monthly budget is used for earlier months because budget history is not stored.
-
-In a second terminal, start Vite:
-
-```powershell
-cd frontend
-npm install
-npm run dev -- --port 5173 --strictPort
+```dotenv
+BREVO_API_KEY=your-private-api-key
+BREVO_SENDER_EMAIL=your-verified-sender@example.com
 ```
 
-Keep both terminals running and open http://localhost:5173/signup. Vite forwards `/api` requests to Flask at `http://127.0.0.1:5000`. If signup or login reports a gateway error, check that Flask is running; starting the database alone does not start the API.
+When both values are set, the backend sends reset and password-change emails through Brevo's HTTPS API instead of SMTP. Give a restricted Brevo API key **Transactional email: All** permission. `python -B -m flask --app run check-email` checks transactional-email read access without sending mail. Run `python -B -m flask --app run check-email --send-test` to send a harmless test message to the configured sender address; then check the inbox and Brevo's transactional logs. A successful read check does not prove sending works. If Brevo returns HTTP 403, check the key's permissions, Brevo's authorized-IP settings, and whether transactional sending is active. Never put a real API key in `.env.example` or Git. If a key was committed or shared, rotate it in Brevo.
 
+See [SECURITY.md](SECURITY.md) for the remaining production security tasks.
 
-## Security
+## Useful commands
 
-See [SECURITY.md](SECURITY.md) for Gmail password resets, cookie sessions and CSRF, production configuration, encrypted backups, security checks, and the remaining hosting/operational tasks. Login sessions last 30 minutes. Account settings includes **Sign out** beside **Save changes**; it signs out all devices.
+Run these from the project root unless otherwise noted:
 
-The frontend now uses the same-origin `/api` proxy, and tokens are no longer returned in login JSON. Existing users must sign in again after the security migration.
+```powershell
+docker compose ps                 # Check database status
+docker compose logs db            # Inspect database logs
+docker compose stop db            # Stop the database; retain its data
+docker compose up -d db           # Start it again
+```
+
+To inspect tables with PostgreSQL's command line inside Docker:
+
+```powershell
+docker compose exec db psql -U expense_user -d expense_tracker_db -c "\dt"
+```
+
+Replace the username and database name if you changed them in `.env`. To apply new migrations later, activate the backend environment and run `python -m flask --app run db upgrade` from `backend`.
+
+**Data note:** `docker compose down` stops and removes containers but keeps the `pgdata` volume. `docker compose down -v` also deletes the volume and all local database data.

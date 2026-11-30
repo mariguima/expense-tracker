@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+import json
 import smtplib
 import ssl
 from contextlib import contextmanager
@@ -9,6 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from flask import current_app
 
@@ -28,6 +31,10 @@ def _deliver(app, sender, address, token=None):
                 sender(address, token)
         except smtplib.SMTPAuthenticationError:
             app.logger.error("Account email authentication failed: check SMTP_USERNAME and SMTP_PASSWORD (use a Gmail app password).")
+        except HTTPError as error:
+            app.logger.error("Brevo account email delivery failed with HTTP status %s", error.code)
+        except URLError:
+            app.logger.error("Brevo account email delivery failed: could not reach the email service")
         except (OSError, smtplib.SMTPException):
             app.logger.error("Account security email delivery failed")
         finally:
@@ -57,6 +64,8 @@ def dispatch_password_changed_email(address):
 
 
 def missing_email_settings(config):
+    if config.get("BREVO_API_KEY") or config.get("BREVO_SENDER_EMAIL"):
+        return [name for name in ("BREVO_API_KEY", "BREVO_SENDER_EMAIL", "FRONTEND_URL") if not config.get(name)]
     required = ["SMTP_HOST", "FRONTEND_URL"]
     if config.get("SMTP_HOST", "").lower() == "smtp.gmail.com" or config.get("SMTP_USERNAME"):
         required.extend(["SMTP_USERNAME", "SMTP_PASSWORD"])
@@ -87,11 +96,60 @@ def mail_connection(config):
 def _message(address, subject):
     message = EmailMessage()
     message["Subject"] = subject
-    message["From"] = current_app.config.get("SMTP_FROM") or current_app.config["SMTP_USERNAME"]
+    message["From"] = (current_app.config.get("BREVO_SENDER_EMAIL") if current_app.config.get("BREVO_API_KEY")
+                       else current_app.config.get("SMTP_FROM") or current_app.config["SMTP_USERNAME"])
     message["To"] = address
     message["Date"] = formatdate(localtime=False)
     message["Message-ID"] = make_msgid()
     return message
+
+
+def _brevo_request(config, path, payload=None):
+    headers = {"api-key": config["BREVO_API_KEY"], "accept": "application/json"}
+    if payload is not None:
+        headers["content-type"] = "application/json"
+    request = Request(
+        f"https://api.brevo.com/v3/{path}",
+        data=json.dumps(payload).encode("utf-8") if payload is not None else None,
+        headers=headers,
+        method="POST" if payload is not None else "GET",
+    )
+    with urlopen(request, timeout=10) as response:
+        return response.status
+
+
+def check_brevo_email_access(config):
+    """Check transactional-email read access without sending mail."""
+    return _brevo_request(config, "smtp/templates?limit=1")
+
+
+def send_test_email():
+    """Send a harmless message to the configured sender to verify delivery."""
+    config = current_app.config
+    address = config.get("BREVO_SENDER_EMAIL") if config.get("BREVO_API_KEY") else config.get("SMTP_FROM") or config.get("SMTP_USERNAME")
+    if not address:
+        raise ValueError("Configure a sender address before sending a test email.")
+    message = _message(address, "Expense Tracker email test")
+    message.set_content("This is a test email from Expense Tracker. No password reset was requested.")
+    _send_message(message)
+
+
+def _send_message(message):
+    config = current_app.config
+    if config.get("BREVO_API_KEY"):
+        payload = {
+            "sender": {"email": config["BREVO_SENDER_EMAIL"]},
+            "to": [{"email": message["To"]}],
+            "subject": message["Subject"],
+            "textContent": message.get_body(preferencelist=("plain",)).get_content(),
+        }
+        html = message.get_body(preferencelist=("html",))
+        if html:
+            payload["htmlContent"] = html.get_content()
+        _brevo_request(config, "smtp/email", payload)
+    else:
+        with mail_connection(config) as smtp:
+            smtp.send_message(message)
 
 
 def hash_token(token):
@@ -122,8 +180,7 @@ def send_reset_email(address, token):
         '<p>If you did not request this, you can ignore this email.</p>'
         '</body></html>', subtype="html",
     )
-    with mail_connection(config) as smtp:
-        smtp.send_message(message)
+    _send_message(message)
 
 
 def send_password_changed_email(address):
@@ -133,5 +190,4 @@ def send_password_changed_email(address):
         "Your Expense Tracker password was changed. If this was not you, "
         "contact the service administrator immediately."
     )
-    with mail_connection(config) as smtp:
-        smtp.send_message(message)
+    _send_message(message)

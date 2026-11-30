@@ -57,7 +57,7 @@ export default function ForgotPasswordForm() {
         />
         {error && <span className="auth-field-error" id="reset-email-error" role="alert">{error}</span>}
       </div>
-      <Button className="auth-submit" type="submit" disabled={processing}>{processing ? "Sending…" : "Send reset link"}<span aria-hidden="true">→</span></Button>
+      <Button className="auth-submit" type="submit" disabled={processing}>{processing ? "Sending…" : "Send reset link"}</Button>
       {notice && <p className="auth-reset-notice" role="status">{notice} Check your inbox and spam folder. The link expires in 30 minutes.</p>}
     </form>
   );
