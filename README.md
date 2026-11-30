@@ -2,6 +2,8 @@
 
 A React frontend, Flask API, and PostgreSQL database for tracking expenses. Docker Compose runs **only PostgreSQL** locally; Flask and React run on your computer in separate terminals.
 
+You can run the application locally, but you can also check it out on our deployed app on Render: https://expense-tracker-6hip.onrender.com
+
 ## Prerequisites
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Docker Compose, running
