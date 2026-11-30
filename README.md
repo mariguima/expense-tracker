@@ -139,3 +139,15 @@ docker compose exec db psql -U expense_user -d expense_tracker_db -c "\dt"
 Replace the username and database name if you changed them in `.env`. To apply new migrations later, activate the backend environment and run `python -m flask --app run db upgrade` from `backend`.
 
 **Data note:** `docker compose down` stops and removes containers but keeps the `pgdata` volume. `docker compose down -v` also deletes the volume and all local database data.
+
+## Deploy to Render
+
+The root [Dockerfile](Dockerfile) builds React, installs Flask, runs database migrations, and starts Waitress. The production WSGI entry point serves React at `/` and mounts the API at `/api`. This gives the browser and API one HTTPS origin, so the existing `/api` calls and secure login cookies work without cross-site configuration. Local development still uses Vite's proxy and Docker PostgreSQL.
+
+1. Push this repository to GitHub. Never commit `.env` files or API keys.
+2. In Render, choose **New → Blueprint**, connect the repository, and select the root `render.yaml`. Review the three resources it creates: one free web service, one free PostgreSQL database, and one free Key Value instance for rate limits. They are all placed in the Frankfurt region.
+3. When Render prompts for `BREVO_API_KEY` and `BREVO_SENDER_EMAIL`, enter your private Brevo API key and the exact verified sender address. The key needs **Transactional email: All** permission. Render stores these values as environment variables, not in Git.
+4. Deploy. The Blueprint generates separate app secrets and connects PostgreSQL and Key Value automatically. It also sets the site's HTTPS URL and hostname for password-reset links and allowed hosts. The web service runs `flask db upgrade` before starting the app. Its health check is `/api/health`.
+5. Open the web service's `https://...onrender.com` URL. Test signup, login, expense creation, and a password reset for an account you own. If a page fails, inspect the web service's **Logs**; check Brevo's transactional logs for email delivery.
+
+The free PostgreSQL instance expires after 30 days and has no backups. Use a paid or otherwise durable PostgreSQL database before storing real users' financial data. The free Key Value instance is in memory, so its rate-limit counters reset when it restarts. The current email queue is also in process and can lose pending messages during restarts. Render Free services sleep when idle, so the first request after inactivity can take longer.
