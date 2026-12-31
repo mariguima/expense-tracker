@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
+import PageSkeleton from "../components/layout/PageSkeleton.jsx";
 import Icon from "../components/Icon.jsx";
 import Button from "../components/ui/Button.jsx";
 import ExpenseForm from "../components/expenses/ExpenseForm.jsx";
@@ -43,6 +44,7 @@ function toApiExpense(expense) {
 
 export default function ExpensesPage() {
   const navigate = useNavigate();
+  const { navigationStart } = useOutletContext();
   const [expenses, setExpenses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -178,6 +180,8 @@ export default function ExpensesPage() {
   };
 
 
+  if (loading) return <PageSkeleton page="expenses" startedAt={navigationStart} />;
+
   return (
     <div className="expenses-page">
       <header className="app-page-title">
@@ -192,7 +196,6 @@ export default function ExpensesPage() {
         <ExpenseForm form={form} categories={categories} onChange={updateForm} onSubmit={addExpense} submitting={isSaving} />
         <ExpenseList
           filteredExpenses={filteredExpenses}
-          loading={loading}
           loadFailed={loadFailed}
           page={page}
           onPageChange={setPage}

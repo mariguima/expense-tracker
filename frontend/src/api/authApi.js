@@ -11,6 +11,10 @@ export async function login(credentials) {
   return data;
 }
 
+export async function beginGoogleLink() {
+  return (await api.post("/auth/google/link/start", {})).data.authorization_url;
+}
+
 export async function logout() {
   await api.post("/logout", {});
   clearLegacySession();

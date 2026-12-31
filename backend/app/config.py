@@ -32,3 +32,5 @@ class Config:
     SMTP_USE_SSL = os.environ.get("SMTP_USE_SSL", "false").lower() == "true"
     BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "").strip()
     BREVO_SENDER_EMAIL = os.environ.get("BREVO_SENDER_EMAIL", "").strip()
+    GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "").strip()
+    GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "").strip()

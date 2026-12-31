@@ -9,9 +9,7 @@ services:
       - key: APP_ENV
         value: production
       - key: DATABASE_URL
-        fromDatabase:
-          name: expense-tracker-db
-          property: connectionString
+        sync: false
       - key: RATELIMIT_STORAGE_URI
         fromService:
           name: expense-tracker-rate-limits
@@ -22,10 +20,7 @@ services:
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: FRONTEND_URL
-        fromService:
-          name: expense-tracker
-          type: web
-          envVarKey: RENDER_EXTERNAL_URL
+        sync: false
       - key: TRUSTED_HOSTS
         fromService:
           name: expense-tracker
@@ -37,6 +32,10 @@ services:
         sync: false
       - key: BREVO_SENDER_EMAIL
         sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
 
   - type: keyvalue
     name: expense-tracker-rate-limits
@@ -44,7 +43,26 @@ services:
     region: frankfurt
     ipAllowList: []
 
-databases:
-  - name: expense-tracker-db
-    plan: free
-    region: frankfurt
+  - type: web
+    name: expense-tracker-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://expense-tracker-6hip.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer

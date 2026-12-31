@@ -13,6 +13,10 @@
 .settings-photo-actions p { margin: 6px 0 0; color: var(--muted); font-size: 10px; }
 .settings-file-input { display: none; }
 .settings-profile-fields { display: grid; gap: 14px; margin-top: 19px; }
+.settings-google-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #efedec; }
+.settings-google-row strong { color: var(--ink); font-size: 11px; }
+.settings-google-row p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+.settings-google-connected { color: var(--green); font-size: 10px; font-weight: 700; }
 .settings-two-columns, .settings-finance-columns { display: grid; gap: 15px; }
 .settings-two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .settings-finance-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 22px; }

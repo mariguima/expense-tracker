@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
-import { useNavigate, useOutletContext } from "react-router-dom";
+import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import Button from "../components/ui/Button.jsx";
 import Input from "../components/ui/Input.jsx";
 import Select from "../components/ui/Select.jsx";
-import { logout } from "../api/authApi.js";
+import { beginGoogleLink, logout } from "../api/authApi.js";
 
 const currencies = [
   { value: "GBP", label: "British pound (£)" },
@@ -13,11 +13,20 @@ const currencies = [
 export default function ProfilePage() {
   const { profile, updateProfile } = useOutletContext();
   const navigate = useNavigate();
+  const location = useLocation();
+  const googleQuery = new URLSearchParams(location.search);
   const [draft, setDraft] = useState(profile);
   const [errors, setErrors] = useState({});
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(() => {
+    if (googleQuery.get("google_linked") === "1") return "Google is connected. You can now sign in with Google.";
+    if (googleQuery.get("google_error") === "email_mismatch") return "Choose the Google account with the same email address as this account.";
+    if (googleQuery.get("google_error") === "already_linked") return "That Google account is already connected to another account.";
+    if (googleQuery.get("google_error")) return "Could not connect Google. Please try again.";
+    return "";
+  });
   const [saving, setSaving] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [linkingGoogle, setLinkingGoogle] = useState(false);
   const fileInput = useRef(null);
   const change = (field, value) => {
     setDraft((current) => ({ ...current, [field]: value }));
@@ -101,6 +110,18 @@ export default function ProfilePage() {
     }
   };
 
+  const connectGoogle = async () => {
+    setLinkingGoogle(true);
+    setNotice("");
+    try {
+      const authorizationUrl = await beginGoogleLink();
+      window.location.assign(authorizationUrl);
+    } catch (error) {
+      setNotice(error.response?.data?.error || "Could not start Google sign-in. Please try again.");
+      setLinkingGoogle(false);
+    }
+  };
+
   return (
     <div className="settings-page">
       <header className="app-page-title">
@@ -130,6 +151,10 @@ export default function ProfilePage() {
               <div className="form-field"><label className="label" htmlFor="profile-last-name">Last name</label><Input id="profile-last-name" name="lastName" value={draft.lastName} autoComplete="family-name" invalid={!!errors.lastName} onChange={(event) => change("lastName", event.currentTarget.value)} />{errors.lastName && <span className="settings-error">{errors.lastName}</span>}</div>
             </div>
             <div className="form-field"><label className="label" htmlFor="profile-email">Email address</label><Input id="profile-email" name="email" type="email" value={draft.email} autoComplete="email" invalid={!!errors.email} onChange={(event) => change("email", event.currentTarget.value)} />{errors.email && <span className="settings-error">{errors.email}</span>}</div>
+          </div>
+          <div className="settings-google-row">
+            <div><strong>Google sign-in</strong><p>Connect a Google account with this same email address.</p></div>
+            {profile.googleConnected ? <span className="settings-google-connected">Connected</span> : <Button type="button" variant="secondary" onClick={connectGoogle} disabled={linkingGoogle || saving || signingOut}>{linkingGoogle ? "Connecting…" : "Connect Google"}</Button>}
           </div>
         </section>
 

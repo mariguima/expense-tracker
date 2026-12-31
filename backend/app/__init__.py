@@ -61,6 +61,9 @@ def create_app(config=None):
     from app.routes.auth import auth_bp
     app.register_blueprint(auth_bp)
 
+    from app.routes.google_auth import google_auth_bp
+    app.register_blueprint(google_auth_bp)
+
     from app.routes.expense import expense_bp
     app.register_blueprint(expense_bp)
 

@@ -86,6 +86,26 @@ npm run dev
 
 Open [http://localhost:5173/signup](http://localhost:5173/signup). Vite forwards frontend `/api` requests to Flask on `127.0.0.1:5000`, so keep both terminals and Docker running. If signup or login shows a gateway error, check that Flask is still running and that `/health` responds.
 
+## Google sign-in (optional)
+
+Create an OAuth client in [Google Cloud Console](https://console.cloud.google.com/apis/credentials) with application type **Web application**. Configure the OAuth consent screen first. While the app is in Testing, add the Google accounts that will test it as test users. Add these exact **Authorized redirect URIs**:
+
+```text
+http://localhost:5173/api/auth/google/callback
+https://expense-tracker-6hip.onrender.com/api/auth/google/callback
+```
+
+If you deploy to a different domain, use that domain for the second URI. Add the values from the OAuth client to your private `backend/.env` for local use:
+
+```dotenv
+GOOGLE_CLIENT_ID=your-client-id
+GOOGLE_CLIENT_SECRET=your-client-secret
+```
+
+For Render, set the same two variables in the web service's **Environment** settings and redeploy. Keep the secret out of Git. Apply the database migration locally with `python -m flask --app run db upgrade`; Render applies it during deployment.
+
+The login page's **Continue with Google** button creates an account if the Google email is new. For an existing email/password account, sign in with the password and use **Connect Google** in Account settings. This verifies account ownership before linking. Google-only accounts can set a password later through the password reset flow if email delivery is configured.
+
 ## Password-reset email (optional locally)
 
 Signup and login do not require email configuration. To send password-reset links through Gmail, enable 2-Step Verification on the **sending** Google account and create a [Google app password](https://myaccount.google.com/apppasswords). This is for sending mail; users still sign in to Expense Tracker with their email and password.
@@ -144,12 +164,4 @@ Replace the username and database name if you changed them in `.env`. To apply n
 
 ## Deploy to Render
 
-The root [Dockerfile](Dockerfile) builds React, installs Flask, runs database migrations, and starts Waitress. The production WSGI entry point serves React at `/` and mounts the API at `/api`. This gives the browser and API one HTTPS origin, so the existing `/api` calls and secure login cookies work without cross-site configuration. Local development still uses Vite's proxy and Docker PostgreSQL.
-
-1. Push this repository to GitHub. Never commit `.env` files or API keys.
-2. In Render, choose **New → Blueprint**, connect the repository, and select the root `render.yaml`. Review the three resources it creates: one free web service, one free PostgreSQL database, and one free Key Value instance for rate limits. They are all placed in the Frankfurt region.
-3. When Render prompts for `BREVO_API_KEY` and `BREVO_SENDER_EMAIL`, enter your private Brevo API key and the exact verified sender address. The key needs **Transactional email: All** permission. Render stores these values as environment variables, not in Git.
-4. Deploy. The Blueprint generates separate app secrets and connects PostgreSQL and Key Value automatically. It also sets the site's HTTPS URL and hostname for password-reset links and allowed hosts. The web service runs `flask db upgrade` before starting the app. Its health check is `/api/health`.
-5. Open the web service's `https://...onrender.com` URL. Test signup, login, expense creation, and a password reset for an account you own. If a page fails, inspect the web service's **Logs**; check Brevo's transactional logs for email delivery.
-
-The free PostgreSQL instance expires after 30 days and has no backups. Use a paid or otherwise durable PostgreSQL database before storing real users' financial data. The free Key Value instance is in memory, so its rate-limit counters reset when it restarts. The current email queue is also in process and can lose pending messages during restarts. Render Free services sleep when idle, so the first request after inactivity can take longer.
+See the [Render frontend and Oracle PostgreSQL setup guide](deploy/render-oracle.md) to deploy the static frontend, connect the existing Flask service, and migrate the database.

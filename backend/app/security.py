@@ -28,6 +28,7 @@ limiter = Limiter(key_func=client_key)
 PUBLIC_ENDPOINTS = frozenset({
     "auth.signup", "auth.login", "auth.request_password_reset",
     "auth.confirm_password_reset", "health",
+    "google_auth.start", "google_auth.callback",
 })
 
 

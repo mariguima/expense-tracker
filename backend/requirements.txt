@@ -1,8 +1,11 @@
 # Pinned runtime dependency graph; direct requirements are in requirements.in.
 alembic==1.19.1
 bcrypt==5.0.0
+cachetools==6.2.1
+certifi==2026.7.22
 blinker==1.9.0
 cffi==2.0.0
+charset-normalizer==3.4.9
 click==8.2.1
 colorama==0.4.6
 cryptography==50.0.2
@@ -13,7 +16,9 @@ Flask-JWT-Extended==4.7.4
 Flask-Limiter==4.1.1
 Flask-Migrate==4.1.0
 Flask-SQLAlchemy==3.1.1
+google-auth==2.41.1
 greenlet==3.5.5
+idna==3.18
 itsdangerous==2.2.0
 Jinja2==3.1.6
 limits==5.8.0
@@ -23,12 +28,17 @@ marshmallow==4.4.0
 ordered-set==4.1.0
 packaging==25.0
 psycopg2-binary==2.9.13
+pyasn1==0.6.1
+pyasn1-modules==0.4.2
 pycparser==2.23
 PyJWT==2.15.1
 python-dotenv==1.2.4
 redis==7.4.1
+requests==2.34.2
+rsa==4.9.1
 SQLAlchemy==2.0.52
 typing_extensions==4.15.0
+urllib3==2.7.0
 waitress==3.0.2
 Werkzeug==3.1.9
 wrapt==2.3.0

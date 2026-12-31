@@ -17,6 +17,10 @@ class UserSchema(Schema):
     last_name = fields.Str(dump_only=True)
     email = fields.Email(required=True)
     created_at = fields.DateTime(dump_only=True)
+    google_connected = fields.Method("get_google_connected", dump_only=True)
+
+    def get_google_connected(self, user):
+        return bool(user.google_sub)
 
 class UserCreateSchema(Schema):
     first_name = TrimmedString(required=True, validate=validate.Length(min=1, max=255))

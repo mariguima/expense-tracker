@@ -1,0 +1,1505 @@
+[
+  {
+    "id": 167,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 68.4,
+    "date": "2026-12-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 166,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 845,
+    "date": "2026-12-01",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 165,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 29.7,
+    "date": "2026-11-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 164,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 15.59,
+    "date": "2026-11-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 163,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 60.15,
+    "date": "2026-11-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 162,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 7.6,
+    "date": "2026-11-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 161,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 43.6,
+    "date": "2026-11-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 160,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 19.65,
+    "date": "2026-11-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 159,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 45.4,
+    "date": "2026-11-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 158,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 27.6,
+    "date": "2026-11-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 157,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 38.25,
+    "date": "2026-11-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 156,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 21.6,
+    "date": "2026-11-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 155,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 21.1,
+    "date": "2026-11-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 154,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 72.65,
+    "date": "2026-11-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 153,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 33.5,
+    "date": "2026-11-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 152,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 71,
+    "date": "2026-11-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 151,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 847,
+    "date": "2026-11-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 150,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 31,
+    "date": "2026-10-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 149,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 11.04,
+    "date": "2026-10-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 148,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 61.45,
+    "date": "2026-10-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 147,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 8.9,
+    "date": "2026-10-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 146,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 39.05,
+    "date": "2026-10-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 145,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 20.95,
+    "date": "2026-10-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 144,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 46.7,
+    "date": "2026-10-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 143,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 23.05,
+    "date": "2026-10-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 142,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 39.55,
+    "date": "2026-10-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 141,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 22.9,
+    "date": "2026-10-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 140,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 16.55,
+    "date": "2026-10-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 139,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 73.95,
+    "date": "2026-10-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 138,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 34.8,
+    "date": "2026-10-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 137,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 66.45,
+    "date": "2026-10-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 136,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 851,
+    "date": "2026-10-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 135,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 32.3,
+    "date": "2026-09-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 134,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 12.34,
+    "date": "2026-09-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 133,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 56.9,
+    "date": "2026-09-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 132,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 10.2,
+    "date": "2026-09-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 131,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 40.35,
+    "date": "2026-09-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 130,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 16.4,
+    "date": "2026-09-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 129,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 48,
+    "date": "2026-09-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 128,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 24.35,
+    "date": "2026-09-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 127,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 35,
+    "date": "2026-09-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 126,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 24.2,
+    "date": "2026-09-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 125,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 17.85,
+    "date": "2026-09-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 124,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 69.4,
+    "date": "2026-09-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 123,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 36.1,
+    "date": "2026-09-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 122,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 67.75,
+    "date": "2026-09-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 121,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 837,
+    "date": "2026-09-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 120,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 33.6,
+    "date": "2026-08-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 119,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 13.64,
+    "date": "2026-08-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 118,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 58.2,
+    "date": "2026-08-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 117,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 11.5,
+    "date": "2026-08-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 116,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 41.65,
+    "date": "2026-08-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 115,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 17.7,
+    "date": "2026-08-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 114,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 49.3,
+    "date": "2026-08-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 113,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 25.65,
+    "date": "2026-08-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 112,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 36.3,
+    "date": "2026-08-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 111,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 25.5,
+    "date": "2026-08-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 110,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 19.15,
+    "date": "2026-08-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 109,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 70.7,
+    "date": "2026-08-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 108,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 37.4,
+    "date": "2026-08-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 107,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 69.05,
+    "date": "2026-08-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 106,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 841,
+    "date": "2026-08-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 105,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 29.05,
+    "date": "2026-07-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 104,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 14.94,
+    "date": "2026-07-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 103,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 59.5,
+    "date": "2026-07-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 102,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 6.95,
+    "date": "2026-07-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 101,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 42.95,
+    "date": "2026-07-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 100,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 19,
+    "date": "2026-07-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 99,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 44.75,
+    "date": "2026-07-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 98,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 26.95,
+    "date": "2026-07-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 97,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 37.6,
+    "date": "2026-07-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 96,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 20.95,
+    "date": "2026-07-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 95,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 20.45,
+    "date": "2026-07-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 94,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 72,
+    "date": "2026-07-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 93,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 32.85,
+    "date": "2026-07-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 92,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 70.35,
+    "date": "2026-07-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 91,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 845,
+    "date": "2026-07-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 90,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 30.35,
+    "date": "2026-06-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 89,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 10.39,
+    "date": "2026-06-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 88,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 60.8,
+    "date": "2026-06-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 87,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 8.25,
+    "date": "2026-06-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 86,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 38.4,
+    "date": "2026-06-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 85,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 20.3,
+    "date": "2026-06-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 84,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 46.05,
+    "date": "2026-06-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 83,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 22.4,
+    "date": "2026-06-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 82,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 38.9,
+    "date": "2026-06-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 81,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 22.25,
+    "date": "2026-06-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 80,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 15.9,
+    "date": "2026-06-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 79,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 73.3,
+    "date": "2026-06-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 78,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 34.15,
+    "date": "2026-06-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 77,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 65.8,
+    "date": "2026-06-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 76,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 849,
+    "date": "2026-06-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 75,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 31.65,
+    "date": "2026-05-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 74,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 11.69,
+    "date": "2026-05-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 73,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 62.1,
+    "date": "2026-05-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 72,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 9.55,
+    "date": "2026-05-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 71,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 39.7,
+    "date": "2026-05-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 70,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 21.6,
+    "date": "2026-05-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 69,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 47.35,
+    "date": "2026-05-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 68,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 23.7,
+    "date": "2026-05-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 67,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 40.2,
+    "date": "2026-05-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 66,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 23.55,
+    "date": "2026-05-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 65,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 17.2,
+    "date": "2026-05-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 64,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 74.6,
+    "date": "2026-05-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 63,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 35.45,
+    "date": "2026-05-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 62,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 67.1,
+    "date": "2026-05-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 61,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 853,
+    "date": "2026-05-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 60,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 32.95,
+    "date": "2026-04-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 59,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 12.99,
+    "date": "2026-04-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 58,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 57.55,
+    "date": "2026-04-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 57,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 10.85,
+    "date": "2026-04-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 56,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 41,
+    "date": "2026-04-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 55,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 17.05,
+    "date": "2026-04-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 54,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 48.65,
+    "date": "2026-04-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 53,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 25,
+    "date": "2026-04-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 52,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 35.65,
+    "date": "2026-04-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 51,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 24.85,
+    "date": "2026-04-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 50,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 18.5,
+    "date": "2026-04-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 49,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 70.05,
+    "date": "2026-04-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 48,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 36.75,
+    "date": "2026-04-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 47,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 68.4,
+    "date": "2026-04-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 46,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 839,
+    "date": "2026-04-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 45,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 28.4,
+    "date": "2026-03-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 44,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 14.29,
+    "date": "2026-03-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 43,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 58.85,
+    "date": "2026-03-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 42,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 6.3,
+    "date": "2026-03-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 41,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 42.3,
+    "date": "2026-03-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 40,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 18.35,
+    "date": "2026-03-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 39,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 44.1,
+    "date": "2026-03-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 38,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 26.3,
+    "date": "2026-03-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 37,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 36.95,
+    "date": "2026-03-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 36,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 20.3,
+    "date": "2026-03-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 35,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 19.8,
+    "date": "2026-03-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 34,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 71.35,
+    "date": "2026-03-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 33,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 32.2,
+    "date": "2026-03-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 32,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 69.7,
+    "date": "2026-03-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 31,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 843,
+    "date": "2026-03-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 30,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 29.7,
+    "date": "2026-02-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 29,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 15.59,
+    "date": "2026-02-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 28,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 60.15,
+    "date": "2026-02-24",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 27,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 7.6,
+    "date": "2026-02-22",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 26,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 43.6,
+    "date": "2026-02-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 25,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 19.65,
+    "date": "2026-02-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 24,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 45.4,
+    "date": "2026-02-16",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 23,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 27.6,
+    "date": "2026-02-15",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 22,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 38.25,
+    "date": "2026-02-13",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 21,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 21.6,
+    "date": "2026-02-11",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 20,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 21.1,
+    "date": "2026-02-09",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 19,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 72.65,
+    "date": "2026-02-07",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 18,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 33.5,
+    "date": "2026-02-05",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 17,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 71,
+    "date": "2026-02-03",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 16,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 847,
+    "date": "2026-02-01",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 15,
+    "description": "Gym membership",
+    "category": "Health",
+    "amount": 31,
+    "date": "2026-01-30",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 14,
+    "description": "Streaming subscription",
+    "category": "Bills",
+    "amount": 11.04,
+    "date": "2026-01-28",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 13,
+    "description": "Clothing purchase",
+    "category": "Shopping",
+    "amount": 61.45,
+    "date": "2026-01-26",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 12,
+    "description": "Weekend coffee",
+    "category": "Food & dining",
+    "amount": 8.9,
+    "date": "2026-01-24",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 11,
+    "description": "Bus pass",
+    "category": "Transport",
+    "amount": 39.05,
+    "date": "2026-01-22",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 10,
+    "description": "Mobile plan",
+    "category": "Bills",
+    "amount": 20.95,
+    "date": "2026-01-20",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 9,
+    "description": "Dinner with friends",
+    "category": "Food & dining",
+    "amount": 46.7,
+    "date": "2026-01-18",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 8,
+    "description": "Bookshop visit",
+    "category": "Shopping",
+    "amount": 23.05,
+    "date": "2026-01-16",
+    "payment_type": "cash",
+    "number_of_installments": 1
+  },
+  {
+    "id": 7,
+    "description": "Household supplies",
+    "category": "Home",
+    "amount": 39.55,
+    "date": "2026-01-14",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 6,
+    "description": "Pharmacy essentials",
+    "category": "Health",
+    "amount": 22.9,
+    "date": "2026-01-12",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 5,
+    "description": "Lunch at the café",
+    "category": "Food & dining",
+    "amount": 16.55,
+    "date": "2026-01-10",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 4,
+    "description": "Electricity bill",
+    "category": "Bills",
+    "amount": 73.95,
+    "date": "2026-01-08",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 3,
+    "description": "Train commute",
+    "category": "Transport",
+    "amount": 34.8,
+    "date": "2026-01-06",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 2,
+    "description": "Grocery shop",
+    "category": "Food & dining",
+    "amount": 66.45,
+    "date": "2026-01-04",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  },
+  {
+    "id": 1,
+    "description": "Monthly rent",
+    "category": "Home",
+    "amount": 851,
+    "date": "2026-01-02",
+    "payment_type": "debit",
+    "number_of_installments": 1
+  }
+]

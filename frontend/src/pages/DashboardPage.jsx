@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, useOutletContext } from "react-router-dom";
+import PageSkeleton from "../components/layout/PageSkeleton.jsx";
 import Button from "../components/ui/Button.jsx";
 import CategoryExpensesChart from "../components/dashboard/CategoryExpensesChart.jsx";
 import ExpensesChart from "../components/dashboard/ExpensesChart.jsx";
@@ -17,7 +18,7 @@ const periods = [
 ];
 
 export default function DashboardPage() {
-  const { profile } = useOutletContext();
+  const { profile, navigationStart } = useOutletContext();
   const [period, setPeriod] = useState("month");
   const [customRange, setCustomRange] = useState(null);
   const [request, setRequest] = useState(null);
@@ -36,11 +37,12 @@ export default function DashboardPage() {
   }, [period, range.start, range.end, requestKey]);
 
   if (request?.key === requestKey && request.error?.response?.status === 401) return <Navigate to="/login" replace />;
-  if (request?.key !== requestKey || request.error) {
+  if (request?.key !== requestKey) {
+    return <PageSkeleton key={requestKey} page="dashboard" startedAt={request ? undefined : navigationStart} />;
+  }
+  if (request.error) {
     return <div className="dashboard-redesign">
-      {request?.key === requestKey
-        ? <div className="dashboard-chart-empty" role="alert">Could not load your dashboard. <Button variant="tertiary" onClick={() => setRetry((current) => current + 1)}>Try again</Button></div>
-        : <div className="dashboard-chart-empty" role="status">Loading your dashboard…</div>}
+      <div className="dashboard-chart-empty" role="alert">Could not load your dashboard. <Button variant="tertiary" onClick={() => setRetry((current) => current + 1)}>Try again</Button></div>
     </div>;
   }
 
