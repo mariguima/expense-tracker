@@ -46,6 +46,8 @@
 
 .expense-form .expense-amount-field .app-input { padding-left: 35px; appearance: textfield; -moz-appearance: textfield; }
 
+.expense-form .app-input::placeholder { color: #b7b1b2; opacity: 1; font: 400 11px/1.4 'DM Sans', 'Segoe UI', sans-serif; }
+
 .expense-amount-field .app-input::-webkit-inner-spin-button, .expense-amount-field .app-input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
 
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -96,11 +98,11 @@
 
 .expense-range-picker, .expense-range-picker > div { width: 100%; }
 
-.expense-range-trigger { width: 100%; min-height: 40px; height: 40px; justify-content: flex-start; gap: 6px; overflow: hidden; padding: 0 11px; border: 1px solid #e6e1e0; border-radius: 8px; box-shadow: none; color: #71696d; font: 500 11px/1.3 'DM Sans', 'Segoe UI', sans-serif; }
+.expense-range-trigger { width: 100%; min-height: 40px; height: 40px; justify-content: flex-start; gap: 6px; overflow: hidden; padding: 0 11px; border: 1px solid #e6e1e0; border-radius: 8px; box-shadow: none; color: var(--ink); font: 400 11px/1.4 'DM Sans', 'Segoe UI', sans-serif; }
 
-.expense-range-trigger.is-active { border-color: var(--rose-deep); background: #fff8f9; color: #b94e60; }
+.expense-range-trigger.is-active { border-color: var(--rose-deep); background: #fff8f9; color: var(--ink); }
 
-.expense-range-trigger > [data-text] { min-width: 0; overflow: hidden; padding: 0; text-overflow: ellipsis; }
+.expense-range-trigger > [data-text] { min-width: 0; overflow: hidden; padding: 0; color: inherit; font: inherit; text-overflow: ellipsis; }
 
 .expense-range-trigger svg { width: 14px; height: 14px; flex: 0 0 auto; }
 
